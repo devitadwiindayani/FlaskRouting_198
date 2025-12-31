@@ -1,122 +1,90 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <script src="{{ url_for('static', filename='hello.js') }}"></script>
+    <title>Welcome</title>
+
     <style>
         body {
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            margin: 0;
-            padding: 50px;
+            background: linear-gradient(135deg, #ffeef0 0%, #fff3f7 50%, #e8f4fd 100%);
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', cursive, sans-serif;
+            padding: 40px;
             min-height: 100vh;
-            color: #333;
         }
-        
-        h2 {
-            color: #ff6b6b;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+
+        h1 {
+            color: #ff6b9d;
+            text-shadow: 2px 2px 4px rgba(255, 182, 193, 0.5);
             font-size: 2.5em;
             text-align: center;
-            margin-bottom: 40px;
         }
-        
-        input[type="button"] {
-            background: linear-gradient(45deg, #ff9a9e, #fecfef);
-            color: #d63384;
-            border: none;
-            padding: 15px 30px;
+
+        label {
             font-size: 18px;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 8px 15px rgba(255,107,107,0.4);
-            transition: all 0.3s ease;
-            margin: 20px 0;
-        }
-        
-        input[type="button"]:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 25px rgba(255,107,107,0.6);
-            background: linear-gradient(45deg, #fecfef, #ff9a9e);
-        }
-        
-        form {
-            background: rgba(255,255,255,0.95);
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-            max-width: 400px;
-            margin: 20px auto;
-        }
-        
-        p {
-            color: #4ecdc4;
-            font-size: 20px;
+            color: #ff85c0;
             font-weight: bold;
-            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
         }
-        
+
         input[type="text"] {
-            width: 100%;
-            padding: 15px;
-            border: 3px solid #45b7d1;
-            border-radius: 10px;
-            font-size: 18px;
-            box-sizing: border-box;
-            transition: border-color 0.3s;
+            padding: 12px;
+            width: 280px;
+            border-radius: 25px;
+            border: 3px solid #ffb3d1;
+            background: #fff0f5;
+            font-size: 16px;
+            box-shadow: 0 4px 8px rgba(255, 182, 193, 0.3);
+            transition: all 0.3s ease;
         }
-        
+
         input[type="text"]:focus {
             outline: none;
-            border-color: #96ceb4;
-            box-shadow: 0 0 10px rgba(150,206,180,0.5);
+            border-color: #ff6b9d;
+            box-shadow: 0 6px 12px rgba(255, 107, 157, 0.4);
+            transform: scale(1.02);
         }
-        
+
         input[type="submit"] {
-            width: 100%;
-            padding: 15px;
-            background: linear-gradient(45deg, #f093fb, #f5576c);
-            color: white;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            color: #fff;
             border: none;
-            border-radius: 10px;
-            font-size: 18px;
+            padding: 14px 28px;
+            font-size: 16px;
             font-weight: bold;
+            border-radius: 30px;
             cursor: pointer;
-            margin-top: 20px;
-            transition: all 0.3s;
+            margin-top: 15px;
+            box-shadow: 0 6px 12px rgba(255, 154, 158, 0.4);
+            transition: all 0.3s ease;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
         }
-        
+
         input[type="submit"]:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(245,87,108,0.4);
+            background: linear-gradient(45deg, #ff6b9d, #ff85c0);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(255, 107, 157, 0.5);
         }
-        
-        h3 {
-            color: #4ecdc4;
-            background: rgba(78,205,196,0.2);
-            padding: 20px;
-            border-radius: 15px;
-            text-align: center;
-            font-size: 28px;
-            margin-top: 30px;
-            box-shadow: 0 5px 15px rgba(78,205,196,0.3);
+
+        .form-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.3);
         }
     </style>
 </head>
+
 <body>
-    <h2>🌈 Welcome EveryBody!!! 🌈</h2>
+    <div class="form-container">
+        <h1>🌸 Welcome EveryBody!!! 🌸</h1>
 
-    <input type="button" onclick="ClickThere()" value="✨ Click There ✨">
-    <br><br>
-
-    <form method="post">
-        <p>📝 Enter Name:</p>
-        <input type="text" name="nm" placeholder="Type your name here...">
-        <br><br>
-        <input type="submit" value="🚀 Submit">
-    </form>
-
-    {% if nama %}
-        <h3>🎉 Welcome {{ nama }} 🎉</h3>
-    {% endif %}
+        <form method="post">
+            <label>Enter Name:</label><br><br>
+            <input type="text" name="nm" required>
+            <br><br>
+            <input type="submit" value="✨ Submit ✨">
+        </form>
+    </div>
 </body>
 </html>
